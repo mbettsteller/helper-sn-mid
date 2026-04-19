@@ -1,0 +1,17 @@
+services:
+  mid-server:
+    build:
+      context: .
+      # Signature verification requires the digital-signature CA chain which
+      # the Alpine base stage does not carry. Skip it for local dev; the
+      # zip is fetched over HTTPS from install.service-now.com.
+      args:
+        MID_SIGNATURE_VERIFICATION: "FALSE"
+    image: helper-sn-mid:australia-03-31-2026
+    container_name: helper-sn-mid
+    restart: unless-stopped
+    environment:
+      MID_INSTANCE_URL: ${MID_INSTANCE_URL:?required — e.g. https://devNNNNNN.service-now.com}
+      MID_INSTANCE_USERNAME: ${MID_INSTANCE_USERNAME:?required}
+      MID_INSTANCE_PASSWORD: ${MID_INSTANCE_PASSWORD:?required}
+      MID_SERVER_NAME: ${MID_SERVER_NAME:-helper-sn-mid-native}
